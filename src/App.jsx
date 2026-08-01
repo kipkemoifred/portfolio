@@ -5,12 +5,25 @@ import heroImg from './assets/hero.png'
 import './App.css'
 import './index.css'
 import { LoadingScreen } from './components/LoadingScreen'
+import { NavBar } from './components/NavBar'
+import { MobileMenu } from './components/MobileMenu'
+import { Home } from './components/Home'
+import { About } from './components/section/About'
 
 function App() {
+
   const [isLoaded, setIsLoaded] = useState(false)
+  const [menuOpen, setIsMenuOpen] = useState(false)
+
   return (
     <>
-     {!isLoaded && <LoadingScreen onComplete={() => setIsLoaded(true)}/>}
+     {!isLoaded && <LoadingScreen onComplete={() => setIsLoaded(true)}/>}{" "}
+      <div className={`min-h-screen transition-opacity duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'} bg-black text-gray-100`}>
+          <NavBar menuOpen={menuOpen} setMenuOpen={setIsMenuOpen} />
+          <MobileMenu menuOpen={menuOpen} setMenuOpen={setIsMenuOpen} />
+          <Home />
+          <About />
+      </div>
     </>   
   )
 }
