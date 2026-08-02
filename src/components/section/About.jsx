@@ -1,3 +1,5 @@
+import {RevealOnScroll} from '../RevealOnScroll'
+
 export const About = () => {
     const frontendSkills = [
         "React",
@@ -7,16 +9,17 @@ export const About = () => {
         "HTML",
     ]
 
-       const backendSkills = [
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "PostgreSQL",
-      "Java"
+    const backendSkills = [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "PostgreSQL",
+        "Java"
     ]
 
     return (
         <section id="about" className="min-h-screen flex items-center justify-center py-20">
+            <RevealOnScroll>
             <div className="max-w-3xl mx-auto px-4">
                 <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 text-center bg-clip-text text-transparent">
                     About Me
@@ -41,9 +44,6 @@ export const About = () => {
 
                             </div>
                         </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
                             <h3 className="text-xl font-bold mb-4">
                                 Backend
@@ -61,7 +61,40 @@ export const About = () => {
                         </div>
                     </div>
                 </div>
+
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <div className="rounded-xl p-6 hover:-translate-y-1 transition-all border-white/10 border">
+                        <h3 className="text-xl font-bold mb-4">
+                            Education
+                        </h3>
+                        <ul className="list-disc list-inside text-gray-300 space-y-2">
+                            <li>
+                                <strong>Bachelor's Degree in Computer Science</strong> Karatina University, Kenya (2018 - 2022)
+                            </li>
+                            <li>
+                                Relevant coursework: Data Structures, Algorithms, Web Development, Database Systems
+                            </li>
+                        </ul>
+                    </div>
+                    <div className="rounded-xl p-6 hover:-translate-y-1 transition-all border-white/10 border">
+                        <h3 className="text-xl font-bold mb-4">
+                            Work Experience
+                        </h3>
+                        <div className="space-y-4 text-gray-300">
+                            <div className="mb-2">
+                                <h4 className="font-semi-bold">Software Engineer at Ol-Digital Limited (2022-present)</h4>
+                                <p>Responsible for the development and maintenance of the company's web applications, including the creation of new features and integration of third-party APIs.</p>
+                            </div>
+                            <div className="mb-2">
+                                <h4 className="font-semi-bold">Apprentice at Ol-Digital Limited(2016-present)</h4>
+                                <p>Worked on the development of a mobile application for the company's customers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+            </RevealOnScroll>
         </section>
     )
 }

@@ -7,8 +7,10 @@ import './index.css'
 import { LoadingScreen } from './components/LoadingScreen'
 import { NavBar } from './components/NavBar'
 import { MobileMenu } from './components/MobileMenu'
-import { Home } from './components/Home'
+import { Home } from './components/section/Home'
 import { About } from './components/section/About'
+import { Projects } from './components/section/Projects'
+import { Contact } from './components/section/Contact'
 
 function App() {
 
@@ -23,6 +25,8 @@ function App() {
           <MobileMenu menuOpen={menuOpen} setMenuOpen={setIsMenuOpen} />
           <Home />
           <About />
+          <Projects />
+          <Contact />
       </div>
     </>   
   )
